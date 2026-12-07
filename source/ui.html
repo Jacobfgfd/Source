@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>616WARE</title>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/inter-latin.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url('fonts/space-grotesk-latin.woff2') format('woff2')}
+
+:root{
+  --bg0:#070d0c;
+  --glass:rgba(255,255,255,.045);
+  --glass-2:rgba(255,255,255,.028);
+  --line:rgba(255,255,255,.075);
+  --line2:rgba(255,255,255,.13);
+  --text:#eaf3f0; --dim:#96ada7; --dim2:#6a817c;
+  --ice:#7dd3fc; --ice2:#c9edfd; --emerald:#34d399; --crimson:#ef4444; --gold:#f5c76a;
+  --ui:'Inter','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+  --disp:'Space Grotesk','Inter','Segoe UI',sans-serif;
+  --r:20px; --r2:14px; --r3:10px;
+  --nav:172px;
+}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  background:var(--bg0);color:var(--text);
+  font-family:var(--ui);font-size:13px;line-height:1.45;font-weight:450;
+  letter-spacing:-.004em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
+}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.10);border:3px solid transparent;background-clip:padding-box;border-radius:11px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2);background-clip:padding-box}
+::-webkit-scrollbar-corner{background:transparent}
+::selection{background:rgba(125,211,252,.3);color:#fff}
+
+/* ───────────────────────── shell ───────────────────────── */
+.shell{
+  position:relative;height:100%;
+  display:grid;
+  grid-template-columns:var(--nav) minmax(0,1fr);
+  grid-template-rows:62px minmax(0,1fr) 34px;
+  grid-template-areas:"head head" "nav main" "foot foot";
+  background:
+    radial-gradient(900px 520px at 6% -14%, rgba(52,211,153,.11), transparent 62%),
+    radial-gradient(760px 480px at 98% 112%, rgba(125,211,252,.10), transparent 60%),
+    linear-gradient(168deg,#0c1815 0%,#0a1311 44%,#080e0d 100%);
+  border:1px solid var(--line2);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 34px 90px rgba(0,0,0,.55);
+}
+
+/* ───────────────────────── fairy lights ───────────────────────── */
+.lights{position:absolute;top:0;left:0;width:100%;height:26px;z-index:6;pointer-events:none}
+.lights path{fill:none;stroke:rgba(233,242,239,.15);stroke-width:1}
+.lights circle{transform-box:fill-box;transform-origin:center;animation:twinkle 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 9px currentColor) drop-shadow(0 0 18px currentColor)}
+.lights .w{fill:#fff4d6;color:#fff4d6}
+.lights .r{fill:#ef4444;color:#ef4444}
+.lights .g{fill:#34d399;color:#34d399}
+.lights .y{fill:#f5c76a;color:#f5c76a}
+.lights circle:nth-child(2n){animation-delay:-.8s}
+.lights circle:nth-child(3n){animation-delay:-1.6s}
+.lights circle:nth-child(4n){animation-delay:-2.4s}
+.lights circle:nth-child(5n){animation-delay:-3.2s}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:.95}}
+
+/* ───────────────────────── header ───────────────────────── */
+header{
+  grid-area:head;position:relative;z-index:4;
+  display:flex;align-items:center;gap:16px;padding:0 16px 0 22px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.flake{width:19px;height:19px;color:var(--ice);flex:none;filter:drop-shadow(0 0 8px rgba(125,211,252,.55))}
+.brand b{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:.05em;color:#fff;line-height:1}
+.brand em{font-family:var(--disp);font-size:10px;font-style:normal;font-weight:500;letter-spacing:.28em;color:var(--dim2);text-transform:uppercase}
+.mode{
+  font-family:var(--disp);font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  border-radius:999px;padding:4px 11px 3px;margin-left:8px;
+  border:1px solid rgba(125,211,252,.4);background:rgba(125,211,252,.12);color:var(--ice2);
+  box-shadow:0 0 14px rgba(125,211,252,.16);
+  transition:color .2s,background .2s,border-color .2s,box-shadow .2s;
+}
+.mode.kernel{
+  border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.14);color:#c8ffe8;
+  box-shadow:0 0 16px rgba(52,211,153,.24);
+}
+.mode.kernel:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald);margin-right:6px;vertical-align:1px}
+.mode.user:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ice);box-shadow:0 0 8px var(--ice);margin-right:6px;vertical-align:1px}
+.brand .tag{
+  margin-left:6px;font-family:var(--disp);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:#ffb9b9;border:1px solid rgba(239,68,68,.32);background:rgba(239,68,68,.10);
+  border-radius:999px;padding:3px 9px 2px;
+}
+/* Live offset table chip. Emerald when the dump for this client is loaded, dim when the
+   compiled defaults are in use, so a stale table is visible without opening a panel. */
+.off{
+  font-family:var(--disp);font-size:9px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--dim2);border:1px solid var(--line2);
+  background:rgba(255,255,255,.03);border-radius:999px;padding:3px 9px 2px;cursor:default;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.off.live{color:#c8ffe8;border-color:rgba(52,211,153,.38);background:rgba(52,211,153,.10)}
+header .right{margin-left:auto;display:flex;align-items:center;gap:18px}
+.st{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+.st u{width:7px;height:7px;border-radius:50%;background:var(--crimson);box-shadow:0 0 9px currentColor;color:var(--crimson)}
+.st.live u{background:var(--emerald);color:var(--emerald)}
+.st.live{color:var(--dim)}
+#build{font-family:var(--disp);font-size:10px;letter-spacing:.14em;color:var(--dim2);text-transform:uppercase}
+.search{position:relative;flex:1;max-width:340px;min-width:150px}
+.search input{
+  width:100%;height:30px;border:1px solid var(--line2);border-radius:999px;
+  background:rgba(0,0,0,.3);padding:0 32px 0 32px;font-size:12px;outline:0;user-select:text;
+  transition:border-color .13s,box-shadow .13s,background .13s;
+}
+.search input:focus{border-color:rgba(125,211,252,.5);background:rgba(0,0,0,.45);box-shadow:0 0 0 3px rgba(125,211,252,.1)}
+.search svg{position:absolute;left:11px;top:8px;width:14px;height:14px;stroke:var(--dim2);fill:none;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.search kbd{position:absolute;right:9px;top:7px;font-family:var(--disp);font-size:9px;color:var(--dim2);border:1px solid var(--line2);border-radius:5px;padding:1px 5px}
+.row.pinned,.slide.pinned{box-shadow:inset 3px 0 0 var(--gold)}
+.row.pinned .lab:before,.slide.pinned .lab:before{content:"\2605 ";color:var(--gold);font-size:10px}
+.win{display:flex;gap:6px}
+.win button{
+  width:30px;height:30px;display:grid;place-items:center;
+  border:1px solid transparent;border-radius:50%;background:transparent;color:var(--dim2);
+  cursor:pointer;transition:background .13s,color .13s;
+}
+.win button:hover{color:#fff;background:rgba(255,255,255,.09)}
+.win button.x:hover{background:rgba(239,68,68,.85);color:#fff}
+.win svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+/* ───────────────────────── rail ───────────────────────── */
+#tabs{
+  grid-area:nav;position:relative;z-index:3;
+  display:flex;flex-direction:column;gap:3px;
+  padding:16px 12px 14px;overflow-y:auto;overflow-x:hidden;
+  border-right:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.05));
+}
+#tabs::-webkit-scrollbar{width:0}
+.tab{
+  position:relative;flex:none;display:flex;align-items:center;gap:11px;
+  width:100%;height:44px;padding:0 14px;
+  border:1px solid transparent;border-radius:999px;
+  background:transparent;color:var(--dim);
+  font-size:13px;font-weight:500;cursor:pointer;text-align:left;white-space:nowrap;
+  transition:background .13s,color .13s,border-color .13s;
+}
+.tab svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.72;transition:opacity .13s,filter .13s}
+.tab span{overflow:hidden;text-overflow:ellipsis}
+.tab:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.tab:hover svg{opacity:.95}
+.tab.on{
+  background:linear-gradient(90deg,rgba(125,211,252,.17),rgba(125,211,252,.05));
+  border-color:rgba(125,211,252,.26);color:#fff;font-weight:600;
+  box-shadow:0 0 22px rgba(125,211,252,.09),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.tab.on svg{stroke:var(--ice);opacity:1;filter:drop-shadow(0 0 5px rgba(125,211,252,.8))}
+.tab.on:before{content:"";position:absolute;left:-12px;top:12px;bottom:12px;width:3px;border-radius:999px;background:var(--ice);box-shadow:0 0 12px var(--ice)}
+/* The rail carries the name only; the card headers already show the counts, and a chip here
+   was eating the width the label needed. */
+.tab .n{display:none}
+
+/* ───────────────────────── content ───────────────────────── */
+main{grid-area:main;position:relative;z-index:3;overflow-y:auto;overflow-x:hidden;padding:16px 16px 26px;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;min-width:0}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+.card{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;min-width:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 12px 32px rgba(0,0,0,.22);
+}
+.card > h3{
+  display:flex;align-items:center;gap:9px;height:42px;padding:0 18px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0));
+  font-family:var(--disp);font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#b9d0ca;
+}
+.card > h3 i{width:6px;height:6px;border-radius:50%;flex:none;background:var(--ice);box-shadow:0 0 9px rgba(125,211,252,.9)}
+.card > h3 .n{margin-left:auto;font-family:var(--disp);font-size:9.5px;font-weight:600;color:var(--dim2);background:rgba(255,255,255,.055);border-radius:999px;padding:1px 8px}
+.card > h3 .act{display:none;gap:3px;margin-left:6px}
+.card:hover > h3 .act{display:flex}
+.card > h3 .act button{width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--dim2);font-size:12px;line-height:1;cursor:pointer}
+.card > h3 .act button:hover{background:rgba(255,255,255,.1);color:#fff}
+.card.fold .row,.card.fold .slide,.card.fold .note,.card.fold .btns{display:none}
+
+/* ───────────────────────── rows ───────────────────────── */
+.row{
+  display:flex;align-items:center;gap:14px;
+  min-height:56px;padding:10px 18px;
+  border-bottom:1px solid rgba(255,255,255,.04);
+  transition:background .11s;
+}
+.row:last-child{border-bottom:0}
+.row:hover{background:rgba(255,255,255,.04)}
+.row .txt2{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row .lab{font-size:13px;color:#dbe9e5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .lab mark{background:rgba(125,211,252,.3);color:#fff;border-radius:4px;padding:0 2px}
+.row .hint{font-size:10.5px;line-height:1.35;color:var(--dim2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row .hint mark{background:rgba(125,211,252,.2);color:var(--dim);border-radius:3px}
+
+.slide{padding:12px 18px 15px;border-bottom:1px solid rgba(255,255,255,.04)}
+.slide:last-child{border-bottom:0}
+.slide:hover{background:rgba(255,255,255,.02)}
+.slide .top{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
+.slide .top .lab{flex:1;min-width:0;font-size:13px;color:#dbe9e5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slide .top .lab mark{background:rgba(125,211,252,.3);color:#fff;border-radius:4px;padding:0 2px}
+.slide .hint{font-size:10.5px;line-height:1.35;color:var(--dim2);margin-bottom:8px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.slide output{
+  font-family:var(--disp);font-size:12.5px;font-weight:600;color:var(--ice);
+  cursor:text;user-select:text;text-shadow:0 0 10px rgba(125,211,252,.4);
+  background:rgba(125,211,252,.10);border-radius:999px;padding:1px 9px;
+}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:14px;display:block;outline:0;cursor:pointer;
+  background-color:transparent;border-radius:999px;
+  background-image:linear-gradient(90deg,var(--ice) 0 var(--p,0%),rgba(255,255,255,.10) var(--p,0%) 100%);
+  background-size:100% 5px;background-position:center;background-repeat:no-repeat;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;border:0;cursor:pointer;
+  box-shadow:0 0 0 3px rgba(125,211,252,.22), 0 0 13px rgba(125,211,252,.9), 0 2px 7px rgba(0,0,0,.5);
+  transition:transform .12s,box-shadow .12s;
+}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12);box-shadow:0 0 0 4px rgba(125,211,252,.26), 0 0 19px rgba(125,211,252,1), 0 2px 9px rgba(0,0,0,.55)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+
+.sw{
+  position:relative;flex:none;width:42px;height:23px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);
+  cursor:pointer;padding:0;transition:background .18s,border-color .18s,box-shadow .18s;
+}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#7d938e;transition:left .18s cubic-bezier(.4,0,.2,1),background .18s,box-shadow .18s}
+.sw:hover{border-color:rgba(255,255,255,.22)}
+.sw.on{background:linear-gradient(90deg,rgba(52,211,153,.55),rgba(52,211,153,.3));border-color:rgba(52,211,153,.8);box-shadow:0 0 15px rgba(52,211,153,.32),inset 0 1px 0 rgba(255,255,255,.16)}
+.sw.on:after{left:22px;background:#f2fff9;box-shadow:0 0 11px rgba(52,211,153,.95)}
+
+select{
+  height:28px;max-width:150px;border:1px solid var(--line2);border-radius:999px;
+  background-color:rgba(0,0,0,.35);font-size:12px;font-weight:500;padding:0 24px 0 12px;outline:0;cursor:pointer;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+  background-position:calc(100% - 13px) 12px,calc(100% - 10px) 12px;
+  background-size:3px 3px,3px 3px;background-repeat:no-repeat;
+  transition:border-color .13s,box-shadow .13s;
+}
+select:hover{border-color:rgba(255,255,255,.2)}
+select:focus{border-color:rgba(125,211,252,.55);box-shadow:0 0 0 3px rgba(125,211,252,.1)}
+.keybtn{
+  height:28px;min-width:86px;max-width:150px;border:1px solid var(--line2);border-radius:999px;background:rgba(0,0,0,.35);
+  font-family:var(--disp);font-size:11.5px;font-weight:600;letter-spacing:.04em;
+  cursor:pointer;padding:0 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:border-color .13s,color .13s;
+}
+.keybtn:hover{border-color:rgba(125,211,252,.5);color:#fff}
+.keybtn.wait{border-color:var(--ice);color:var(--ice);box-shadow:0 0 0 3px rgba(125,211,252,.12)}
+.txt{height:28px;width:132px;border:1px solid var(--line2);border-radius:999px;background:rgba(0,0,0,.35);font-size:12px;padding:0 12px;outline:0;user-select:text;transition:border-color .13s,box-shadow .13s}
+.txt:focus{border-color:rgba(125,211,252,.55);box-shadow:0 0 0 3px rgba(125,211,252,.1)}
+.swatch{display:flex;align-items:center;gap:5px}
+.swatch .chipc{width:17px;height:17px;border-radius:50%;border:1px solid rgba(255,255,255,.16);cursor:pointer;padding:0;transition:transform .12s,border-color .12s}
+.swatch .chipc:hover{transform:scale(1.15);border-color:rgba(255,255,255,.55)}
+input[type=color]{width:28px;height:24px;padding:0;border:1px solid var(--line2);border-radius:999px;background:rgba(0,0,0,.35);cursor:pointer;overflow:hidden}
+.note{padding:12px 16px;font-size:11px;line-height:1.6;color:var(--dim2);border-bottom:1px solid rgba(255,255,255,.04)}
+.note b{color:#aec8c1;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04)}
+.btn{
+  height:30px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;
+  background:rgba(255,255,255,.04);font-size:12px;font-weight:500;color:#d2e5e0;cursor:pointer;
+  transition:background .13s,border-color .13s,color .13s;
+}
+.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);color:#fff}
+.btn.acc{background:linear-gradient(180deg,rgba(52,211,153,.95),rgba(22,163,110,.95));border-color:rgba(52,211,153,.55);color:#04120c;font-weight:600}
+.btn.acc:hover{filter:brightness(1.08);color:#04120c}
+.btn.gh{background:transparent}
+.empty{padding:56px 24px;text-align:center;font-size:13px;color:var(--dim2);border:1px dashed var(--line2);border-radius:var(--r)}
+.field{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04)}
+.field input{flex:1;height:32px;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:999px;padding:0 14px;font-size:12.5px;outline:0;user-select:text;min-width:0}
+.field input:focus{border-color:rgba(125,211,252,.55);box-shadow:0 0 0 3px rgba(125,211,252,.1)}
+.field .btn{height:32px}
+.cfg{display:flex;align-items:center;gap:9px;padding:8px 16px;border-bottom:1px solid rgba(255,255,255,.04)}
+.cfg:hover{background:rgba(255,255,255,.03)}
+.cfg .nm{flex:1;min-width:0;font-size:12.5px;color:#d2e5e0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfg.on .nm{color:var(--ice);font-weight:600;text-shadow:0 0 10px rgba(125,211,252,.35)}
+.cfg .ops{display:flex;gap:4px}
+.cfg .ops button{height:24px;padding:0 10px;font-size:10.5px;border-radius:999px}
+.lua{width:100%;height:260px;resize:vertical;background:rgba(0,0,0,.45);color:#dbe9e5;border:0;border-bottom:1px solid var(--line);padding:14px;font:12.5px/1.65 'Cascadia Mono',Consolas,monospace;outline:0;user-select:text;white-space:pre;tab-size:2}
+.out{margin:0;background:rgba(0,0,0,.45);padding:14px;min-height:80px;max-height:220px;overflow:auto;font:12px/1.6 'Cascadia Mono',Consolas,monospace;white-space:pre-wrap;color:#7fe0b0;user-select:text}
+.single{max-width:720px}
+
+/* ───────────────────────── footer ───────────────────────── */
+footer{
+  grid-area:foot;position:relative;z-index:4;overflow:hidden;
+  display:flex;align-items:center;gap:14px;padding:0 22px;
+  border-top:1px solid var(--line);background:rgba(0,0,0,.3);
+  font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);
+}
+footer .pines{position:absolute;right:0;bottom:0;height:34px;width:420px;opacity:.85;pointer-events:none;z-index:0}
+footer > span{position:relative;z-index:1}
+footer b{color:var(--dim);font-weight:600}
+footer .sp{margin-left:auto;display:flex;align-items:center;gap:9px}
+footer .dot{width:3px;height:3px;border-radius:50%;background:var(--dim2);opacity:.6}
+
+#snow{position:absolute;inset:0;z-index:5;pointer-events:none}
+body.no-snow #snow{display:none}
+body.no-lights .lights{display:none}
+body.compact .row{min-height:42px;padding:6px 16px}
+body.compact .row .hint{display:none}
+body.compact .slide{padding:8px 16px 10px}
+body.compact .slide .hint{display:none}
+body.flat .card{background:rgba(255,255,255,.022);box-shadow:none}
+
+#toast{
+  position:fixed;left:50%;bottom:52px;transform:translate(-50%,10px);opacity:0;pointer-events:none;
+  background:rgba(14,26,23,.96);border:1px solid rgba(125,211,252,.35);border-radius:999px;
+  padding:9px 18px;font-size:12px;font-weight:500;
+  box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 26px rgba(125,211,252,.1);
+  transition:opacity .18s,transform .18s;z-index:80;max-width:70vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+body.nofx *{transition:none!important;animation:none!important}
+</style></head>
+<body>
+<div class="shell">
+  <svg class="lights" viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 2 Q23 20 46 2 Q69 20 92 2 Q115 20 138 2 Q161 20 184 2 Q207 20 230 2 Q253 20 276 2 Q299 20 322 2 Q345 20 368 2 Q391 20 414 2 Q437 20 460 2 Q483 20 506 2 Q529 20 552 2 Q575 20 598 2 Q621 20 644 2 Q667 20 690 2 Q713 20 736 2 Q759 20 782 2 Q805 20 828 2 Q851 20 874 2 Q897 20 920 2 Q943 20 966 2 Q989 20 1000 2"/>
+    <circle cx="40" cy="17" r="3.2" class="w"/>
+    <circle cx="86" cy="17" r="3.2" class="r"/>
+    <circle cx="132" cy="17" r="3.2" class="g"/>
+    <circle cx="178" cy="17" r="3.2" class="y"/>
+    <circle cx="224" cy="17" r="3.2" class="w"/>
+    <circle cx="270" cy="17" r="3.2" class="r"/>
+    <circle cx="316" cy="17" r="3.2" class="g"/>
+    <circle cx="362" cy="17" r="3.2" class="y"/>
+    <circle cx="408" cy="17" r="3.2" class="w"/>
+    <circle cx="454" cy="17" r="3.2" class="r"/>
+    <circle cx="500" cy="17" r="3.2" class="g"/>
+    <circle cx="546" cy="17" r="3.2" class="y"/>
+    <circle cx="592" cy="17" r="3.2" class="w"/>
+    <circle cx="638" cy="17" r="3.2" class="r"/>
+    <circle cx="684" cy="17" r="3.2" class="g"/>
+    <circle cx="730" cy="17" r="3.2" class="y"/>
+    <circle cx="776" cy="17" r="3.2" class="w"/>
+    <circle cx="822" cy="17" r="3.2" class="r"/>
+    <circle cx="868" cy="17" r="3.2" class="g"/>
+    <circle cx="914" cy="17" r="3.2" class="y"/>
+    <circle cx="960" cy="17" r="3.2" class="w"/>
+    <circle cx="1006" cy="17" r="3.2" class="r"/>
+  </svg>
+
+  <header>
+    <div class="brand">
+      <svg class="flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8M12 6.2 9.6 3.8M12 6.2l2.4-2.4M12 17.8l-2.4 2.4M12 17.8l2.4 2.4M6.2 12 3.8 14.4M6.2 12l-2.4-2.4M17.8 12l2.4 2.4M17.8 12l2.4-2.4"/></svg>
+      <b>616WARE</b><em>external</em><span class="mode user" id="mode">usermode</span><span class="tag">winter</span>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="q" type="text" placeholder="Search settings" spellcheck="false" autocomplete="off">
+      <kbd>ctrl f</kbd>
+    </div>
+    <div class="right">
+      <div class="st" id="statusBtn"><u></u><span id="conn">searching</span></div>
+      <span id="build">build 07.12</span>
+      <div class="win">
+        <button data-cmd="minimize" title="Minimize"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button class="x" data-cmd="close" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <aside id="tabs"></aside>
+  <main id="main"></main>
+
+  <footer>
+    <span>616ware</span><span class="dot"></span><span id="fState">idle</span><span class="dot"></span><span class="off" id="offTag" title="offset table">compiled</span>
+    <svg class="pines" viewBox="0 0 420 34" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30 L420 30 L420 34 L0 34 Z" fill="#0a1d18"/>
+      <path d="M40 7 L24 30 L56 30 Z" fill="#0d2620"/><ellipse cx="40" cy="8" rx="6" ry="2" fill="#dff2ee" opacity=".28"/>
+      <path d="M104 12 L90 30 L118 30 Z" fill="#0b211b"/><ellipse cx="104" cy="13" rx="4.5" ry="1.6" fill="#dff2ee" opacity=".22"/>
+      <path d="M172 3 L152 30 L192 30 Z" fill="#0d2620"/><ellipse cx="172" cy="4" rx="7" ry="2.2" fill="#dff2ee" opacity=".32"/>
+      <path d="M236 15 L224 30 L248 30 Z" fill="#0b211b"/><ellipse cx="236" cy="16" rx="4" ry="1.4" fill="#dff2ee" opacity=".18"/>
+      <path d="M302 8 L284 30 L320 30 Z" fill="#0d2620"/><ellipse cx="302" cy="9" rx="6" ry="1.9" fill="#dff2ee" opacity=".26"/>
+      <path d="M362 14 L350 30 L374 30 Z" fill="#0b211b"/><ellipse cx="362" cy="15" rx="4" ry="1.4" fill="#dff2ee" opacity=".18"/>
+      <path d="M408 19 L398 30 L418 30 Z" fill="#0b211b"/>
+    </svg>
+    <span class="sp"><b id="fRate">--</b> hz<span class="dot"></span><b id="fPaint">--</b> fps<span class="dot"></span><b id="fMs">--</b> ms<span class="dot"></span><b id="fConfig">default</b></span>
+  </footer>
+
+  <canvas id="snow"></canvas>
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+var T=function(id,label,v){return {id:id,label:label,type:"toggle",v:!!v,d:!!v};};
+var N=function(id,label,min,max,v){return {id:id,label:label,type:"range",min:min,max:max,v:v,d:v};};
+var S=function(id,label,opts,v){return {id:id,label:label,type:"select",opts:opts,v:v===undefined?opts[0]:v,d:v===undefined?opts[0]:v};};
+var C=function(id,label,v){return {id:id,label:label,type:"color",v:v,d:v};};
+var K=function(id,label,v){return {id:id,label:label,type:"key",v:v,d:v};};
+var X=function(id,label,v){return {id:id,label:label,type:"text",v:v===undefined?"":v,d:v===undefined?"":v};};
+var B=function(label,action,cls){return {label:label,type:"button",action:action,cls:cls};};
+var P=function(html){return {type:"note",html:html};};
+var F=function(f){return "opt."+f;};
+
+var ICONS={
+ Aimbot:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ Silent:'<path d="M3 12h4l2.5-6 3 12L15 12h6"/>',
+ Rage:'<path d="M13 2 5 13h5l-1 9 8-12h-5z"/>',
+ Players:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+ World:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/>',
+ Movement:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+ Lighting:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>',
+ Camera:'<rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 6-3.5v9L15 13z"/>',
+ NPC:'<circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-4.2 3.1-6.5 7-6.5s7 2.3 7 6.5"/>',
+ Configs:'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18.5" cy="18" r="2.5"/>',
+ Lua:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+ Kernel:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+ Settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>'
+};
+
+var TABS=[
+["Aimbot",[
+ ["Aim",[
+   T(F("Aim"),"Aim assist"),S(F("Mode"),"Response",["Smooth","Snap"]),N(F("Smooth"),"Smoothing",1,100,45),
+   N(F("AimGain"),"Strength",10,200,100),N(F("AimDeadzone"),"Dead zone",1,10,1),N(F("AimStepLimit"),"Max step",2,1200,600),
+   S(F("AimMethod"),"Surface",["Mouse","Camera"]),S(F("AimPart"),"Aim point",["Head","Torso","Root","Nearest"]),
+   S(F("AimCurve"),"Curve",["Linear","Gentle","Responsive"]),N(F("AimHorizontal"),"Horizontal %",0,100,100),
+   N(F("AimVertical"),"Vertical %",0,100,100),N(F("AimAcquireMs"),"Acquire delay",0,500,0),
+   N(F("AimStickyRadius"),"Sticky radius",0,900,150)
+ ]],
+ ["Filters",[
+   T(F("Sticky"),"Sticky target"),T(F("TeamCheck"),"Team check"),T(F("AimVisibility"),"Visibility check"),
+   T(F("AimSkipProtected"),"Skip ForceField"),N(F("MinHealth"),"Min health",1,1000,1),
+   N(F("Radius"),"FOV radius",25,800,180),N(F("MaxDistance"),"Max distance",50,5000,1000),
+   T(F("Fov"),"FOV ring"),T(F("TargetHighlight"),"Highlight target"),
+   S(F("Priority"),"Priority",["Crosshair","Distance","Health"]),T(F("AimNpcs"),"Target NPCs"),T(F("MultiPointAim"),"Multi-point")
+ ]],
+ ["Prediction",[
+   T(F("AimPrediction"),"Prediction"),N(F("AimLead"),"Lead (ms)",0,200,0),
+   T(F("HumanizedAim"),"Humanised"),N(F("HumanizedJitter"),"Jitter",0,10,2),
+   T(F("Backtrack"),"Backtrack"),N(F("BacktrackMs"),"Rewind (ms)",0,400,0)
+ ]],
+ ["Reticle",[
+   N(F("FovOpacity"),"Ring opacity",0,100,65),N(F("FovWidth"),"Ring width",1,5,1),T(F("FovDashed"),"Dashed ring"),
+   T(F("Crosshair"),"Crosshair"),N(F("CrossSize"),"Cross size",2,40,7),N(F("CrossGap"),"Cross gap",0,30,3),
+   N(F("CrossWidth"),"Cross width",1,6,1),N(F("CrossOpacity"),"Cross opacity",0,100,100),
+   T(F("CrossDot"),"Centre dot"),T(F("CrossOutline"),"Cross outline")
+ ]],
+ ["Trigger",[
+   T(F("TriggerBot"),"Trigger bot"),T(F("TriggerTeam"),"Team check"),T(F("TriggerVisibility"),"Visibility check"),
+   N(F("TriggerRadius"),"Trigger radius",1,60,8),N(F("TriggerDelay"),"Click delay",0,500,0),
+   N(F("ClickJitter"),"Timing jitter",0,50,0),N(F("FireRateCap"),"Clicks/sec cap",2,120,60),
+   N(F("AimShootMultiplier"),"Burst",1,10,1)
+ ]]
+]],
+["Silent",[
+ ["Silent aim",[
+   T(F("SilentAim"),"Silent aim"),S(F("SilentMode"),"Redirect",["Auto","Mouse","Camera","Viewport"]),
+   N(F("SilentFov"),"Silent window",25,900,260),S(F("SilentPart"),"Aim point",["Head","Torso","Root","Nearest"]),
+   S(F("SilentPriority"),"Priority",["Crosshair","Distance","Health"]),T(F("SilentAuto"),"Ignore cursor"),
+   N(F("SilentHold"),"Redirect hold",16,80,33),T(F("SilentTeamCheck"),"Team check"),
+   T(F("SilentVisibility"),"Visibility check"),T(F("SilentSkipProtected"),"Skip ForceField")
+ ]],
+ ["Lead",[
+   N(F("SilentLead"),"Lead (ms)",0,200,0),N(F("SilentLeadLimit"),"Lead cap",1,100,20),
+   N(F("SilentPing"),"Server lead",0,400,0),N(F("SilentDistance"),"Max distance",50,5000,2000)
+ ]],
+ ["Behaviour",[
+   P("<b>Auto</b> tries the stored cursor pair first, then the camera pose. <b>Mouse</b> rewrites the MouseService pair, <b>Camera</b> writes the pose for the firing frame, <b>Viewport</b> spoofs the packed camera viewport."),
+   P("The view and the cursor never move. A held click keeps the redirect alive.")
+ ]]
+]],
+["Rage",[
+ ["Rage aim",[
+   T(F("RageAim"),"Rage aim"),S(F("RagePart"),"Aim part",["Head","Torso","Root"]),
+   S(F("RagePriority"),"Priority",["Crosshair","Distance","Health"]),N(F("RageFov"),"FOV radius",25,800,150),
+   N(F("RageDistance"),"Max distance",50,5000,1000),T(F("RageVisibility"),"Visibility check"),
+   T(F("RageStick"),"Stay on target"),T(F("RageTeam"),"Team check")
+ ]],
+ ["Perch",[
+   T(F("RageTeleport"),"Teleport above"),T(F("RageTeleportWaitSafe"),"Wait for shield"),
+   N(F("RageHeight"),"Height above",1,20,3),T(F("RageFly"),"Fly perch"),N(F("RageOffset"),"Aim offset",0,8,1)
+ ]],
+ ["Auto fire",[
+   T(F("RageAutoFire"),"Auto fire"),N(F("RageCps"),"Clicks/sec",2,30,18),N(F("RageShootMultiplier"),"Burst",1,10,1)
+ ]],
+ ["Spin and anti",[
+   T(F("Spinbot"),"Spinbot"),N(F("SpinSpeed"),"Spin speed",90,1440,720),
+   T(F("AntiAim"),"Anti-aim"),N(F("AntiAimAngle"),"Anti-aim angle",5,180,45),T(F("AntiRecoil"),"Anti-recoil")
+ ]],
+ ["Void",[
+   T(F("VoidSpam"),"Void spam"),N(F("VoidDepth"),"Void depth",20,1500,250),N(F("VoidHold"),"Cycle hold (ms)",40,1000,220),
+   P("Drops the rig into the void and pulls it back on a cycle. Health is re-asserted every cycle, so the drop cannot kill you, and the anchor is restored when you switch it off.")
+ ]],
+ ["Chat",[
+   T(F("ChatSpam"),"Chat spam"),X(F("VoidMessage"),"Message","void"),N(F("VoidInterval"),"Interval",200,10000,900),
+   S(F("VoidOpen"),"Open with",["Enter","/"])
+ ]],
+ ["Feedback",[
+   T(F("Hitmarker"),"Hitmarker"),T(F("HitmarkerSound"),"Sound"),N(F("HitmarkerSize"),"Size",6,40,16)
+ ]]
+]],
+["Players",[
+ ["Box",[
+   T(F("Esp"),"Player ESP"),T(F("Boxes"),"Boxes"),S(F("BoxStyle"),"Shape",["Corners","Full","Rounded","Chamfer"]),
+   T(F("Outlines"),"Outline"),T(F("Fill"),"Fill"),N(F("FillOpacity"),"Fill opacity",0,50,10),
+   N(F("Thickness"),"Line weight",1,4,2),N(F("BoxPadding"),"Padding",0,20,2),N(F("BoxOpacity"),"Box opacity",0,100,100),
+   N(F("BoxRoundness"),"Rounding",0,25,6),N(F("CornerLength"),"Corner length",10,50,25),
+   T(F("BoxDashed"),"Dashed"),T(F("BoxShadow"),"Shadow"),T(F("BoxGlow"),"Glow"),N(F("GlowStrength"),"Glow strength",2,20,6),
+   T(F("BoxPulse"),"Pulse"),T(F("BoxGradient"),"Gradient"),C(F("BoxGradientColor"),"Gradient","#8B5CF6"),
+   T(F("Rainbow"),"Rainbow"),N(F("RainbowSpeed"),"Rainbow speed",20,360,90),
+   T(F("CornerTicks"),"Corner ticks"),T(F("DynamicCorners"),"Dynamic corners")
+ ]],
+ ["Labels",[
+   T(F("Names"),"Names"),S(F("NamePosition"),"Position",["Above","Below"]),N(F("NameMaxChars"),"Name length",4,40,24),
+   N(F("NameOpacity"),"Name opacity",0,100,100),T(F("Uppercase"),"Uppercase"),T(F("TextBold"),"Bold"),
+   N(F("TextSize"),"Text size",9,18,11),S(F("TextFont"),"Font",["Segoe UI","Consolas","Bahnschrift"]),
+   S(F("TextOutline"),"Outline",["Shadow","Outline","None"]),S(F("TextAlign"),"Align",["Left","Center","Right"]),
+   T(F("Distance"),"Distance"),N(F("DistancePrecision"),"Decimals",0,2,0),T(F("DistanceScale"),"Scale with depth"),
+   T(F("LabelBackground"),"Backdrop"),N(F("LabelBackgroundOpacity"),"Backdrop opacity",0,100,60),N(F("LabelGap"),"Label gap",0,20,5),
+   T(F("PillTags"),"Pill tags"),T(F("TeamFlag"),"Team tag"),T(F("BotTag"),"BOT tag"),T(F("ImmuneTag"),"IMMUNE tag"),
+   T(F("SpeedTag"),"Speed tag"),T(F("ElevationTag"),"Elevation"),T(F("Posture"),"Posture"),T(F("BackTurned"),"Back turned"),
+   T(F("AimAlert"),"Aim alert"),T(F("Weapon"),"Weapon"),T(F("Flags"),"Flags"),T(F("DebugTag"),"Debug tags")
+ ]],
+ ["Health",[
+   T(F("Health"),"Health bar"),T(F("HealthText"),"Health text"),T(F("HealthTextPercent"),"Percent"),
+   S(F("HealthPosition"),"Bar side",["Left","Right","Bottom"]),N(F("HealthBarWidth"),"Bar width",1,10,3),
+   N(F("HealthBarGap"),"Bar gap",1,20,6),N(F("HealthBarOpacity"),"Bar opacity",0,100,100),N(F("HealthBarLength"),"Bar length",20,100,100),
+   S(F("HealthColorMode"),"Colour",["Gradient","Accent"]),T(F("HealthGradient"),"Gradient"),
+   N(F("HealthSegments"),"Segments",1,10,1),T(F("HealthDecay"),"Damage ghost"),T(F("LowHpPulse"),"Low HP pulse"),
+   T(F("HideFullHealth"),"Hide full"),N(F("HealthBackdrop"),"Backdrop opacity",0,100,60),
+   T(F("HealthInline"),"Inline value"),T(F("HealthHorizontal"),"Horizontal"),T(F("HealthRound"),"Rounded"),T(F("DamagePopups"),"Damage popups")
+ ]],
+ ["Skeleton",[
+   T(F("Skeleton"),"Skeleton"),N(F("SkeletonWidth"),"Thickness",1,5,1),N(F("SkeletonOpacity"),"Opacity",0,100,100),
+   T(F("SkeletonGradient"),"Gradient"),C(F("SkeletonColor2"),"Gradient end","#22D3EE"),T(F("JointNodes"),"Joint nodes"),
+   T(F("HeadSphere"),"Head sphere"),T(F("SpineCurve"),"Spine curve"),T(F("VisibleBones"),"Visible only"),
+   T(F("SkeletonGlow"),"Glow"),T(F("DashedSkeleton"),"Dashed occlusion"),N(F("BoneThicknessScale"),"Depth scale",50,200,100),
+   N(F("SkeletonLod"),"LOD distance",60,1200,150),T(F("BoneBox"),"Bone box"),T(F("Box3D"),"3D box"),
+   T(F("LimbCapsules"),"Limb capsules"),T(F("Wireframe"),"Wireframe")
+ ]],
+ ["Chams",[
+   T(F("Chams"),"Chams"),N(F("ChamsOpacity"),"Opacity",0,100,55),C(F("ChamsColor"),"Chams colour","#FF2E4C"),
+   T(F("DeadChams"),"Dead chams"),T(F("HitFlash"),"Hit flash"),T(F("LockHighlight"),"Lock highlight"),
+   T(F("VisualizeTarget"),"Visualise target"),T(F("ShowFocused"),"Focused only"),T(F("ShowTeammates"),"Show teammates"),
+   T(F("ShowHidden"),"Show when unfocused"),T(F("EspTeamCheck"),"ESP team check"),T(F("DistanceFade"),"Distance fade"),
+   N(F("MinDistance"),"Min distance",0,5000,0),N(F("MaxPlayers"),"Max players",1,100,100)
+ ]],
+ ["Colours",[
+   C(F("TargetColor"),"Target","#F2D49A"),C(F("TeammateColor"),"Teammate","#83D4BE"),C(F("VisibleColor"),"Visible","#7DFFA8"),
+   C(F("OccludedColor"),"Occluded","#FF5A6E"),C(F("FriendColor"),"Friend","#FFD166"),T(F("VisibilityColors"),"Visibility colours"),
+   T(F("VisualChecks"),"Wall occlusion"),T(F("TeamColors"),"Team colours"),T(F("SpectatorDetect"),"Spectator detect"),
+   N(F("SpectatorCone"),"Spectator cone",2,90,15),N(F("SpectatorMaxDistance"),"Spectator range",10,5000,600),
+   X(F("FriendList"),"Friend list","")
+ ]]
+]],
+["World",[
+ ["Markers",[
+   T(F("Lines"),"Snaplines"),S(F("LineOrigin"),"Origin",["Bottom","Center","Top"]),
+   S(F("SnapStyle"),"Style",["Solid","Dashed"]),N(F("SnapWidth"),"Line width",1,5,1),
+   N(F("SnapOpacity"),"Line opacity",0,100,75),N(F("SnapInset"),"Edge inset",0,100,0),
+   S(F("SnapEndpoint"),"Endpoint",["Root","Head","Feet"]),T(F("TaperedLines"),"Tapered"),
+   T(F("Heads"),"Head marker"),S(F("HeadMarkerStyle"),"Head style",["Circle","Dot","Cross"]),
+   N(F("HeadMarkerScale"),"Head size",25,200,100),N(F("HeadMarkerWidth"),"Head width",1,5,1),T(F("HeadDot"),"Head dot"),
+   T(F("Offscreen"),"Off-screen arrows"),N(F("ArrowSize"),"Arrow size",4,25,8),
+   N(F("ArrowInset"),"Arrow inset",15,150,26),N(F("ArrowOpacity"),"Arrow opacity",0,100,100),
+   T(F("ArrowScale"),"Arrow scale"),T(F("ArrowDistance"),"Arrow distance")
+ ]],
+ ["Motion",[
+   T(F("Trails"),"Trails"),N(F("TrailLength"),"Trail length",3,64,14),T(F("LookTracer"),"Look tracer"),
+   N(F("LookLength"),"Look length",2,40,8),T(F("GroundRing"),"Ground ring"),T(F("DirectionArrow"),"Direction arrow"),
+   T(F("Sonar"),"Sonar"),N(F("SonarSize"),"Sonar size",90,320,150),N(F("SonarDistance"),"Sonar range",25,5000,300),
+   N(F("SonarOpacity"),"Sonar opacity",10,100,85),T(F("SoundEsp"),"Sound ESP"),T(F("EspPrediction"),"ESP prediction"),
+   N(F("EspShapeMs"),"Shape settle",0,500,0),N(F("EspShapeReset"),"Shape reset",1,100,30)
+ ]],
+ ["Radar and HUD",[
+   T(F("RadarCone"),"Radar cone"),T(F("RadarSquare"),"Radar square"),T(F("RadarElevation"),"Radar elevation"),
+   T(F("ShowWatermark"),"Watermark"),T(F("KeybindList"),"Keybind list"),T(F("FpsCounter"),"FPS counter")
+ ]]
+]],
+["Movement",[
+ ["Speed and fly",[
+   T(F("SpeedEnabled"),"Speed"),N(F("MoveSpeed"),"Speed",1,150,24),S(F("SpeedMode"),"Method",["Velocity","Property"]),
+   T(F("FlyEnabled"),"Fly"),N(F("FlySpeed"),"Fly speed",1,150,35),T(F("NoclipEnabled"),"Noclip"),
+   T(F("NoclipBullets"),"Shoot through walls")
+ ]],
+ ["Jump and physics",[
+   T(F("JumpPowerOn"),"Jump power"),N(F("JumpPowerV"),"Jump power",1,500,50),S(F("JumpMode"),"Method",["Velocity","Property"]),
+   T(F("HipHeightOn"),"Hip height"),N(F("HipHeightV"),"Hip height",0,20,2),T(F("GravityOn"),"Gravity"),
+   N(F("GravityV"),"Gravity",0,500,196),T(F("SlowFall"),"Slow fall"),N(F("FallSpeed"),"Fall speed",10,500,120),
+   T(F("InstantFall"),"Instant fall"),T(F("PlatformStand"),"Platform stand")
+ ]],
+ ["Extra moves",[
+   T(F("Bunnyhop"),"Bunnyhop"),T(F("InfiniteJump"),"Infinite jump"),T(F("NoJumpCooldown"),"No jump cooldown"),
+   T(F("Jetpack"),"Jetpack"),N(F("JetpackForce"),"Jetpack force",5,300,60),T(F("Spider"),"Spider climb"),
+   N(F("SpiderSpeed"),"Climb speed",5,120,30),T(F("QuickStop"),"Quick stop"),T(F("NoKnockback"),"No knockback"),
+   T(F("AntiFling"),"Anti fling"),T(F("FreezeLocal"),"Freeze self"),T(F("AntiVoid"),"Anti void"),
+   T(F("Underground"),"Underground"),T(F("AntiAfk"),"Anti AFK")
+ ]],
+ ["Teleport and camera",[
+   T(F("TeleportToCursor"),"Blink to cursor"),K(F("TeleportKey"),"Blink key",86),N(F("TeleportDistance"),"Blink distance",2,100,14),
+   T(F("Freecam"),"Freecam"),T(F("FreecamTeleport"),"Freecam teleport"),T(F("OrbitTarget"),"Orbit target"),
+   N(F("OrbitDistance"),"Orbit distance",3,60,12),T(F("LongNeck"),"Long neck"),N(F("NeckLength"),"Neck length",0,10,2)
+ ]],
+ ["Hitbox",[
+   T(F("HitboxExpander"),"Hitbox expander"),N(F("HitboxScale"),"Scale %",50,500,150),
+   T(F("HitboxAll"),"Every part"),T(F("VisualizeHitboxes"),"Visualise hitboxes")
+ ]]
+]],
+["Lighting",[
+ ["Preset",[
+   T(F("LightingOverride"),"Lighting override"),T(F("Fullbright"),"Fullbright"),
+   P("Every switch below owns its own field and works on its own. Originals are captured once and restored on toggle-off, focus loss or exit.")
+ ]],
+ ["Ambient",[
+   T(F("AmbientOn"),"Ambient colour"),C(F("AmbientColor"),"Ambient","#4A4A4A"),
+   T(F("OutdoorOn"),"Outdoor ambient"),C(F("OutdoorColor"),"Outdoor","#8C8C8C"),
+   T(F("ShiftOn"),"Colour shift"),C(F("ShiftTopColor"),"Shift top","#000000"),C(F("ShiftBottomColor"),"Shift bottom","#000000")
+ ]],
+ ["Atmosphere",[
+   T(F("BrightnessOn"),"Brightness"),N(F("BrightnessV"),"Brightness",0,1000,200),
+   T(F("ExposureOn"),"Exposure"),N(F("ExposureV"),"Exposure",-300,300,0),
+   T(F("ClockOn"),"Clock time"),N(F("ClockV"),"Clock (hours)",0,24,14),
+   T(F("ShadowOn"),"Shadow softness"),N(F("ShadowSoftnessV"),"Softness",0,100,20)
+ ]],
+ ["Fog and materials",[
+   T(F("FogOn"),"Fog override"),C(F("FogColorU"),"Fog colour","#C8C8C8"),
+   N(F("FogStartV"),"Fog start",0,100000,0),N(F("FogEndV"),"Fog end",0,100000,10000),
+   T(F("DiffuseOn"),"Diffuse scale"),N(F("DiffuseScaleV"),"Diffuse",0,1000,100),
+   T(F("SpecularOn"),"Specular scale"),N(F("SpecularScaleV"),"Specular",0,1000,100)
+ ]]
+]],
+["Camera",[
+ ["FOV",[
+   T(F("CameraOverride"),"Camera override"),N(F("CameraFov"),"Field of view",40,120,90),
+   N(F("CameraZoom"),"Zoom %",50,250,100),
+   P("Field of view and zoom apply on their own; the override switch just pins them while the game rewrites the camera.")
+ ]],
+ ["Type",[S(F("CameraType"),"Camera type",["Custom","Fixed","Scriptable"])]],
+ ["Rays",[S(F("RaycastOrigin"),"Aim ray origin",["Camera","Character"])]],
+ ["Capture",[T(F("AntiCapture"),"Anti-capture")]]
+]],
+["NPC",[
+ ["NPC ESP",[
+   T(F("NpcEsp"),"NPC ESP"),T(F("NpcBoxes"),"Boxes"),T(F("NpcWireframe"),"Wireframe"),T(F("NpcChams"),"Chams"),
+   T(F("NpcNames"),"Names"),T(F("NpcHealth"),"Health"),C(F("NpcColor"),"NPC colour","#B07CFF"),
+   N(F("NpcDistance"),"Max distance",25,5000,800),N(F("NpcMax"),"Max NPCs",1,200,80)
+ ]],
+ ["Aim",[
+   T(F("AimNpcs"),"NPCs are valid targets"),
+   P("The scan walks Workspace to a capped depth every four seconds. Loose map parts eat that budget before the folders NPCs live in.")
+ ]]
+]],
+["Kernel",[
+ ["Bridge",[
+   B("Install driver","kernel.install","acc"),B("Attach to game","kernel.attach"),
+   B("Detach","kernel.detach","gh"),B("Uninstall driver","kernel.uninstall","gh"),
+   P("The driver keeps a referenced process object and copies with <b>MmCopyVirtualMemory</b>, so no handle is ever opened inside the game. Nothing that strips handles can see the read."),
+   P("<b>Secure Boot blocks the driver.</b> Windows refuses to enable test signing while Secure Boot is on, so a self-signed kernel image cannot load — that is firmware policy, not a bug. With Secure Boot on the panel runs on <b>direct ntdll reads</b>: NtOpenProcess and NtReadVirtualMemory called straight from ntdll, which skips the kernel32 wrapper most protections hook.")
+ ]],
+ ["At startup",[
+   T(F("KernelAutoLoad"),"Load the driver when 616WARE opens"),
+   T(F("KernelMode"),"Read and write through the kernel"),
+   P("Both are saved in the config, so a session left on kernel mode comes back on kernel mode. With the bridge off the panel falls back to user-mode <b>ReadProcessMemory</b> on the next read.")
+ ]]
+]],
+["Configs",[
+ ["Library",[
+   B("Save current as new","cfg.new","acc"),B("Open config folder","cfg.folder","gh"),
+   B("Export active","cfg.export","gh"),B("Import from clipboard","cfg.import","gh")
+ ]]
+]],
+["Lua",[["Executor",[B("Run script","lua.run","acc"),B("Clear output","lua.clear","gh")]]]],
+["Settings",[
+ ["Panel",[
+   K("ui.menuKey","Menu key","Insert"),K(F("PanicKey"),"Panic key",0),N(F("DpiScale"),"Interface scale",75,150,100),
+   S(F("UiTheme"),"Theme",["Winter","Frost","Emerald"]),C("ui.accent","Accent","#7DD3FC"),
+   T("local.snow","Snowfall",true),T("local.lights","Fairy lights",true),T("local.compact","Compact rows"),
+   T("local.flat","Flatten cards"),T("local.nofx","No animation"),
+   T(F("NtTransport"),"Direct ntdll reads"),T(F("KernelAutoLoad"),"Load driver on start"),T(F("KernelMode"),"Kernel memory path")
+ ]],
+ ["Performance",[
+   N(F("Rate"),"Sampler rate",60,240,144),N(F("CacheRate"),"Geometry cache",10,500,33),
+   T(F("PerfReadout"),"Perf readout"),T(F("AliasedEdges"),"Aliased edges"),T(F("AliasedText"),"Aliased text")
+ ]],
+ ["Presets",[
+   B("Minimal","preset.minimal","gh"),B("Tactical","preset.tactical","gh"),B("Neon","preset.neon","gh"),
+   B("Contrast","preset.contrast","gh"),B("Detailed","preset.detailed","gh"),B("Reset all","preset.reset","gh")
+ ]],
+ ["System",[
+   B("Apply accent everywhere","ui.accentSync"),B("Unload","ui.unload","gh"),
+   P("Configs are files in <b>%LOCALAPPDATA%\\616WARE\\configs</b>. The active one is saved on exit.")
+ ]]
+]]
+];
+var D={
+Aim:"Locks your aim onto the closest target in range.",
+AimAcquireMs:"Wait a moment before locking, so it does not snap instantly.",
+AimAlert:"Warn you when another player is aiming at you.",
+AimCurve:"How fast the aim speeds up as it gets closer to the target.",
+AimDeadzone:"Pixels around the crosshair where aim ignores a target.",
+AimGain:"How hard the aim pulls. Higher is faster.",
+AimHorizontal:"How much of the aim movement goes left and right.",
+AimLead:"Aim ahead of a moving target, in milliseconds.",
+AimMethod:"Move the real mouse, or turn the game camera instead.",
+AimNpcs:"Let aim pick NPCs as well as players.",
+AimPart:"Which body part the aim goes for.",
+AimPrediction:"Guess where the target will be on the next tick.",
+AimShootMultiplier:"How many clicks are sent per burst.",
+AimSkipProtected:"Ignore players inside a ForceField.",
+AimStepLimit:"Biggest aim movement allowed in a single tick.",
+AimStickyRadius:"How far a locked target can drift before it lets go.",
+AimVertical:"How much of the aim movement goes up and down.",
+AimVisibility:"Only aim at targets you can actually see.",
+AliasedEdges:"Draw overlay edges without smoothing. Sharper and cheaper.",
+AliasedText:"Draw overlay text without smoothing. Sharper and cheaper.",
+AmbientColor:"Base colour for the whole map's lighting.",
+AmbientOn:"Apply the ambient colour below.",
+AntiAfk:"Nudges you now and then so the game never marks you idle.",
+AntiAim:"Turns your body away from where you are really aiming.",
+AntiAimAngle:"How far off your real aim the body points.",
+AntiCapture:"Hides the panel from screen capture and recording.",
+AntiFling:"Blocks the physics kick that launches you across the map.",
+AntiRecoil:"Pulls the camera back down after each shot.",
+AntiVoid:"Teleports you back up if you fall below the map.",
+ArrowDistance:"Show the distance next to the off-screen arrow.",
+ArrowInset:"How far the off-screen arrows sit from the screen edge.",
+ArrowOpacity:"How solid the off-screen arrows are.",
+ArrowScale:"Grow the arrows as the target gets further away.",
+ArrowSize:"Size of the off-screen arrows.",
+Backtrack:"Aims at where a target was a moment ago.",
+BacktrackMs:"How far back in time the backtrack reaches.",
+BackTurned:"Tag players who are facing away from you.",
+BoneBox:"Draw a small box around every bone.",
+BoneThicknessScale:"Make bones thinner or thicker as they get further away.",
+BotTag:"Tag NPCs that behave like bots.",
+Box3D:"Draw a box that turns with the player.",
+BoxDashed:"Dotted outline instead of a solid one.",
+Boxes:"Draw a box around every player.",
+BoxGlow:"Soft glow behind the box.",
+BoxGradient:"Fade the box colour from top to bottom.",
+BoxGradientColor:"The colour the box gradient fades into.",
+BoxOpacity:"How solid the boxes are.",
+BoxPadding:"Gap between the player and their box.",
+BoxPulse:"The box breathes slowly.",
+BoxRoundness:"How rounded the box corners are.",
+BoxShadow:"Drop shadow behind the box.",
+BoxStyle:"Corners only, a full box, rounded or chamfered.",
+BrightnessOn:"Apply the brightness value below.",
+BrightnessV:"How bright the map is. 200 is normal.",
+Bunnyhop:"Auto-jumps the moment you land.",
+CacheRate:"How often the game's object list is re-read.",
+CameraFov:"Field of view in degrees. 90 is the default.",
+CameraOverride:"Hold the field of view while the game tries to change it.",
+CameraType:"Which kind of camera object gets written.",
+CameraZoom:"Zoom the camera in or out without moving.",
+Chams:"Fill players with a solid colour, even through walls.",
+ChamsColor:"The colour used for chams.",
+ChamsOpacity:"How solid the chams are.",
+ChatSpam:"Sends a chat message over and over.",
+ClickJitter:"Random delay before each auto-click.",
+ClockOn:"Apply the time-of-day value below.",
+ClockV:"Time of day in hours. 14 is 2pm.",
+CornerLength:"How long each corner bracket is.",
+CornerTicks:"Small ticks at the middle of each box edge.",
+CrossDot:"Small dot in the exact middle.",
+CrossGap:"Space between the crosshair arms.",
+Crosshair:"Draw a crosshair in the middle of the screen.",
+CrossOpacity:"How solid the crosshair is.",
+CrossOutline:"Dark border so it stays visible on bright maps.",
+CrossSize:"Length of each crosshair arm.",
+CrossWidth:"Thickness of the crosshair lines.",
+DamagePopups:"Show damage numbers over the player who was hit.",
+DashedSkeleton:"Dotted lines when a bone is behind a wall.",
+DeadChams:"Keep chams on dead bodies.",
+DebugTag:"Extra diagnostic tags. For troubleshooting only.",
+DiffuseOn:"Apply the diffuse value below.",
+DiffuseScaleV:"How strong surface shading is.",
+DirectionArrow:"Arrow showing which way each player is facing.",
+Distance:"Show how far away each player is.",
+DistanceFade:"Fade ESP out as players get further away.",
+DistancePrecision:"Decimal places on the distance number.",
+DistanceScale:"Shrink the distance text as range grows.",
+DpiScale:"Size of this panel on high-DPI screens.",
+DynamicCorners:"Corners grow and shrink with the target.",
+ElevationTag:"Tag players who are above or below you.",
+Esp:"Master switch for every player ESP element.",
+EspPrediction:"Move ESP boxes to where players are heading.",
+EspShapeMs:"How long ESP keeps the old shape after a change.",
+EspShapeReset:"Frames before the ESP shape snaps back.",
+EspTeamCheck:"Hide your own teammates from ESP.",
+ExposureOn:"Apply the exposure value below.",
+ExposureV:"Brightness compensation. 0 is neutral.",
+FallSpeed:"How fast you fall when slow fall is on.",
+Fill:"Fill the inside of the box.",
+FillOpacity:"How solid the box fill is.",
+FireRateCap:"Maximum auto-clicks per second.",
+Flags:"Show status flags next to each player.",
+FlyEnabled:"Fly freely, ignoring gravity.",
+FlySpeed:"How fast you fly.",
+FogColorU:"Colour of the distance fog.",
+FogEndV:"Distance where fog is fully opaque.",
+FogOn:"Apply the fog settings below.",
+FogStartV:"Distance where the fog begins.",
+Fov:"Draw a ring showing your aim range.",
+FovDashed:"Dotted aim ring.",
+FovOpacity:"How solid the aim ring is.",
+FovWidth:"Thickness of the aim ring.",
+FpsCounter:"Show your frame rate on screen.",
+Freecam:"Detach the camera and fly it around.",
+FreecamTeleport:"Move your body to the free camera when you stop.",
+FreezeLocal:"Stop your character moving at all.",
+FriendColor:"Colour used for players on your friend list.",
+FriendList:"Comma-separated names treated as friends.",
+Fullbright:"Removes all shadows. Everything is evenly lit.",
+GlowStrength:"How wide the box glow spreads.",
+GravityOn:"Apply the gravity value below.",
+GravityV:"Gravity strength. 196 is normal.",
+GroundRing:"Ring on the floor under each player.",
+HeadDot:"Small dot at the head position.",
+HeadMarkerScale:"Size of the head marker.",
+HeadMarkerStyle:"Circle, dot or cross on the head.",
+HeadMarkerWidth:"Line thickness of the head marker.",
+HeadSphere:"Sphere drawn around each head.",
+Heads:"Draw a marker on each head.",
+Health:"Bar showing each player's health.",
+HealthBackdrop:"Dark plate behind the health bar.",
+HealthBarGap:"Space between the box and the health bar.",
+HealthBarLength:"How tall the health bar is.",
+HealthBarOpacity:"How solid the health bar is.",
+HealthBarWidth:"How thick the health bar is.",
+HealthColorMode:"Gradient from green to red, or one flat colour.",
+HealthDecay:"Show the damage you just dealt as a fading bar.",
+HealthGradient:"Green when full, red when low.",
+HealthHorizontal:"Draw the health bar sideways.",
+HealthInline:"Put the number inside the bar.",
+HealthPosition:"Which side of the box the bar sits on.",
+HealthRound:"Rounded ends on the health bar.",
+HealthSegments:"Split the bar into segments.",
+HealthText:"Show the health number.",
+HealthTextPercent:"Show health as a percentage instead of a number.",
+HideFullHealth:"Hide the bar when the player is at full health.",
+HipHeightOn:"Apply the hip height below.",
+HipHeightV:"How far your body floats above the ground.",
+HitboxAll:"Expand every body part, not just the head.",
+HitboxExpander:"Make players easier to hit.",
+HitboxScale:"How big the hitbox becomes, as a percentage.",
+HitFlash:"Flash the target when you hit them.",
+Hitmarker:"Small cross when your shot connects.",
+HitmarkerSize:"Size of the hitmarker.",
+HitmarkerSound:"Play a sound on hit.",
+HumanizedAim:"Adds tiny imperfections so the aim looks human.",
+HumanizedJitter:"How much randomness is added.",
+ImmuneTag:"Tag players who cannot be damaged right now.",
+InfiniteJump:"Jump again while still in the air.",
+InstantFall:"Drop to the ground immediately.",
+Jetpack:"Hold jump to rise slowly.",
+JetpackForce:"How hard the jetpack pushes.",
+JointNodes:"Draw a dot at every joint.",
+JumpMode:"Write the physics value, or the JumpPower property.",
+JumpPowerOn:"Apply the jump power below.",
+JumpPowerV:"How high you jump. 50 is normal.",
+KeybindList:"Show your bound keys on screen.",
+LabelBackground:"Dark plate behind text so it stays readable.",
+LabelBackgroundOpacity:"How solid that plate is.",
+LabelGap:"Space between the box and its labels.",
+LimbCapsules:"Draw limbs as rounded capsules.",
+LineOrigin:"Where the snaplines start.",
+Lines:"Draw a line from the screen edge to each player.",
+LightingOverride:"Master switch for every lighting change.",
+LockHighlight:"Highlight whoever your aim is locked onto.",
+LongNeck:"Stretch your neck forward.",
+LookLength:"How long the look-direction line is.",
+LookTracer:"Line showing where each player is looking.",
+LowHpPulse:"The bar pulses when a player is nearly dead.",
+MaxDistance:"Ignore targets further away than this.",
+MaxPlayers:"Draw at most this many players.",
+MinDistance:"Ignore targets closer than this.",
+MinHealth:"Ignore targets below this health.",
+Mode:"Smooth glides toward the target. Snap jumps instantly.",
+MoveSpeed:"How fast you walk.",
+MultiPointAim:"Aim at several points and pick the best one.",
+NameMaxChars:"Cut long names short.",
+NameOpacity:"How solid the name text is.",
+NamePosition:"Put names above or below the box.",
+Names:"Show player names.",
+NeckLength:"How far the neck stretches.",
+NoclipBullets:"Shoot through walls.",
+NoclipEnabled:"Walk through walls and objects.",
+NoJumpCooldown:"Remove the delay between jumps.",
+NoKnockback:"Stop explosions and hits pushing you around.",
+NpcBoxes:"Draw boxes around NPCs.",
+NpcChams:"Solid colour on NPCs.",
+NpcColor:"Colour used for everything NPC.",
+NpcDistance:"Ignore NPCs further away than this.",
+NpcEsp:"Master switch for NPC ESP.",
+NpcHealth:"Show NPC health.",
+NpcMax:"Draw at most this many NPCs.",
+NpcNames:"Show NPC names.",
+NpcWireframe:"Outline NPCs instead of filling them.",
+OccludedColor:"Colour used when the target is behind a wall.",
+Offscreen:"Arrows pointing at players outside your view.",
+OrbitDistance:"How far the camera orbits from the target.",
+OrbitTarget:"Circle the camera around your current target.",
+Outlines:"Draw a dark outline around the box.",
+OutdoorColor:"Lighting colour used outdoors.",
+OutdoorOn:"Apply the outdoor colour below.",
+PanicKey:"Instantly turns everything off.",
+PerfReadout:"Show frame time in the footer.",
+PillTags:"Draw tags as rounded pills.",
+PlatformStand:"Go limp so physics stops pushing you.",
+Posture:"Tag players who are crouching or prone.",
+Priority:"How the next target is chosen.",
+QuickStop:"Stop moving instantly instead of sliding.",
+RadarCone:"Draw your field of view on the radar.",
+RadarElevation:"Show height difference on the radar.",
+RadarSquare:"Square radar instead of round.",
+Radius:"How far from the crosshair aim will look.",
+RageAim:"Instant lock-on with no smoothing.",
+RageAutoFire:"Fire automatically once locked.",
+RageCps:"How many clicks per second.",
+RageDistance:"Ignore targets further away than this.",
+RageFly:"Hover above the target while rage aim is on.",
+RageFov:"How wide the rage aim search is.",
+RageHeight:"How far above the target you hover.",
+RageOffset:"Aim slightly above the chosen part.",
+RagePart:"Which body part the aim goes for.",
+RagePriority:"How the next target is chosen.",
+RageShootMultiplier:"How many clicks are sent per burst.",
+RageStick:"Stay on one target until it dies.",
+RageTeam:"Ignore teammates.",
+RageTeleport:"Jump above the target before shooting.",
+RageTeleportWaitSafe:"Wait for spawn protection to drop first.",
+RageVisibility:"Only shoot targets you can see.",
+Rainbow:"Cycle the box colour through the spectrum.",
+RainbowSpeed:"How fast the colours cycle.",
+Rate:"How many times per second the game is read.",
+RaycastOrigin:"Where your aim ray starts.",
+ShadowOn:"Apply the shadow softness below.",
+ShadowSoftnessV:"How soft shadows are.",
+ShiftBottomColor:"Bottom of the colour-shift gradient.",
+ShiftOn:"Tint the map with a two-colour gradient.",
+ShiftTopColor:"Top of the colour-shift gradient.",
+ShowFocused:"Only draw the player you are aiming at.",
+ShowHidden:"Keep ESP running when the game is not focused.",
+ShowTeammates:"Draw your own team.",
+ShowWatermark:"Show the 616WARE watermark on screen.",
+SilentAim:"Hits land on the target even though your crosshair never moves.",
+SilentAuto:"Ignore where your cursor is and pick by priority.",
+SilentDistance:"Ignore targets further away than this.",
+SilentFov:"How far from the cursor silent aim will look.",
+SilentHold:"How long the redirect stays written, in milliseconds.",
+SilentLead:"Aim ahead of a moving target.",
+SilentLeadLimit:"Cap on how far ahead it will aim.",
+SilentMode:"Which value gets rewritten to move the shot.",
+SilentPart:"Which body part the aim goes for.",
+SilentPing:"Extra lead for laggy servers.",
+SilentPriority:"How the next target is chosen.",
+SilentSkipProtected:"Ignore players inside a ForceField.",
+SilentTeamCheck:"Ignore teammates.",
+SilentVisibility:"Only target players you can see.",
+Skeleton:"Draw the bone structure through walls.",
+SkeletonColor2:"Colour the skeleton fades into.",
+SkeletonGlow:"Soft glow around the bones.",
+SkeletonGradient:"Fade the skeleton between two colours.",
+SkeletonLod:"Stop drawing bones past this distance.",
+SkeletonOpacity:"How solid the bones are.",
+SkeletonWidth:"Thickness of the bone lines.",
+SlowFall:"Fall slowly, like a parachute.",
+SnapEndpoint:"Where the snapline attaches on the player.",
+SnapInset:"How far the snapline starts from the screen edge.",
+SnapOpacity:"How solid the snaplines are.",
+SnapStyle:"Solid or dashed snaplines.",
+SnapWidth:"Thickness of the snaplines.",
+Sonar:"Sweep a radar around you.",
+SonarDistance:"How far the sonar reaches.",
+SonarOpacity:"How solid the sonar is.",
+SonarSize:"Size of the sonar circle.",
+SoundEsp:"A ring appears where a player makes noise.",
+SpectatorCone:"How wide the spectator warning cone is.",
+SpectatorDetect:"Warn you when someone is watching you.",
+SpectatorMaxDistance:"Only warn about spectators within this range.",
+SpecularOn:"Apply the specular value below.",
+SpecularScaleV:"How shiny surfaces are.",
+SpeedEnabled:"Move faster than normal.",
+SpeedMode:"Write the physics value, or the WalkSpeed property.",
+SpeedTag:"Tag players who are moving fast.",
+Spider:"Climb up walls.",
+SpiderSpeed:"How fast you climb.",
+SpineCurve:"Draw the spine as a smooth curve.",
+Spinbot:"Spin your body constantly.",
+SpinSpeed:"How fast the body spins.",
+Sticky:"Stay on one target instead of switching.",
+TargetColor:"Colour used for the player you are aiming at.",
+TargetHighlight:"Draw a marker over your current target.",
+TaperedLines:"Snaplines get thinner toward the player.",
+TeamCheck:"Ignore your own teammates.",
+TeamColors:"Colour players by team.",
+TeamFlag:"Show which team each player is on.",
+TeammateColor:"Colour used for teammates.",
+TeleportDistance:"How far one blink moves you.",
+TeleportKey:"Key that teleports you to the cursor.",
+TeleportToCursor:"Press a key to jump to where your cursor points.",
+TextAlign:"Left, centre or right for the labels.",
+TextBold:"Use a heavier font weight.",
+TextFont:"Font used for on-screen text.",
+TextOutline:"How the text is kept readable over bright backgrounds.",
+TextSize:"Size of the on-screen text.",
+Thickness:"Thickness of the box lines.",
+TrailLength:"How long the movement trail is.",
+Trails:"Draw a trail behind moving players.",
+TriggerBot:"Clicks automatically when your crosshair is on someone.",
+TriggerDelay:"Wait before the auto-click fires.",
+TriggerRadius:"How close the crosshair must be to fire.",
+TriggerTeam:"Ignore teammates.",
+TriggerVisibility:"Only fire at targets you can see.",
+Underground:"Sink below the map surface.",
+Uppercase:"Show names in capitals.",
+UiTheme:"Colour scheme for this panel.",
+VoidDepth:"How far below you the void cycle drops.",
+VoidHold:"How long each void cycle lasts.",
+VoidInterval:"How often the chat message repeats.",
+VoidMessage:"The message that gets sent.",
+VoidOpen:"Open chat with Enter or a slash.",
+VoidSpam:"Drops you into the void and pulls you back on a loop.",
+Weapon:"Show which weapon each player is holding.",
+Wireframe:"Draw edges only, with no fill.",
+VisibilityColors:"Colour targets differently when they are behind walls.",
+VisualChecks:"Only show what you can actually see.",
+VisibleBones:"Only draw bones that are in view.",
+VisibleColor:"Colour used when the target is in clear view.",
+VisualizeHitboxes:"Draw the hitbox you are aiming at.",
+VisualizeTarget:"Draw a marker on the current target.",
+"local.compact":"Tighter rows, no descriptions.",
+"local.flat":"Remove card shadows.",
+"local.lights":"Fairy lights across the top.",
+"local.nofx":"Turn off all animation.",
+"local.snow":"Snow falling across the panel.",
+"ui.accent":"Accent colour for the whole panel.",
+NtTransport:"Call NtReadVirtualMemory straight from ntdll instead of the kernel32 wrapper.",
+KernelAutoLoad:"Try to load the driver the moment the panel opens.",
+KernelMode:"Read and write game memory through the kernel instead of a handle."
+};
+function descOf(i){return i.hint||D[String(i.id||"").replace(/^opt\./,"")]||"";}
+TABS.forEach(function(e){e[1]={name:e[0],sections:e[1]};});
+function sectionsOf(m){return (m&&m.sections)?m.sections:[];}
+
+var host=window.chrome&&window.chrome.webview?window.chrome.webview:null;
+var post=function(m){if(host)host.postMessage(m);};
+addEventListener("error",function(e){post({id:"ui.error",value:(e.message||"error")+" @ "+(e.filename||"")+":"+(e.lineno||0)});});
+var $=function(s){return document.querySelector(s);};
+var el=function(t,p){var n=document.createElement(t);if(p)for(var k in p)n[k]=p[k];return n;};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});};
+
+var items={},tab="Aimbot",binding=null,query="",configs=["default"],activeConfig="default";
+var luaText="-- 616WARE Lua\nfor _,p in ipairs(players()) do\n  log(p.name .. '  ' .. math.floor(p.distance) .. ' studs')\nend";
+var luaOut="";
+
+TABS.forEach(function(e){sectionsOf(e[1]).forEach(function(s){s[1].forEach(function(i){if(i.id&&!items[i.id])items[i.id]=i;});});});
+var defaults={};for(var k in items)defaults[k]=items[k].v;
+
+// The header pill is the answer to "which one am I running", so it is set from the same
+// flag the memory layer reads and never guessed from a setting.
+function setMode(kernel){
+  var m=$("#mode");if(!m)return;
+  m.textContent=kernel?"kernel":"usermode";
+  m.className="mode "+(kernel?"kernel":"user");
+}
+
+var offNoticed=false;
+var toastTimer;
+function toast(t){var n=$("#toast");if(!n)return;n.textContent=t;n.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){n.classList.remove("show");},1900);}
+function val(id){return items[id]?items[id].v:undefined;}
+
+var pins=[];
+var pinKey="616ware-pins-v1";
+function loadPins(){try{pins=JSON.parse(localStorage.getItem(pinKey)||"[]");if(!Array.isArray(pins))pins=[];}catch(e){pins=[];}}
+function savePins(){try{localStorage.setItem(pinKey,JSON.stringify(pins));}catch(e){}}
+function isPinned(id){return pins.indexOf(id)>=0;}
+function togglePin(id){
+  var at=pins.indexOf(id);
+  if(at>=0){pins.splice(at,1);toast("Unpinned");}
+  else{pins.push(id);toast("Pinned to the top of every tab");}
+  savePins();render();
+}
+loadPins();
+
+var prefsKey="616ware-panel-v6";
+function savePrefs(){try{var o={};for(var id in items)if(id.indexOf("local.")===0)o[id]=items[id].v;localStorage.setItem(prefsKey,JSON.stringify(o));}catch(e){}}
+function loadPrefs(){try{var s=JSON.parse(localStorage.getItem(prefsKey)||"{}");for(var id in s)if(items[id])items[id].v=s[id];}catch(e){}}
+loadPrefs();
+
+function applySkin(){
+  var b=document.body;
+  b.classList.toggle("compact",!!val("local.compact"));
+  b.classList.toggle("flat",!!val("local.flat"));
+  b.classList.toggle("nofx",!!val("local.nofx"));
+  b.classList.toggle("no-snow",val("local.snow")===false);
+  b.classList.toggle("no-lights",val("local.lights")===false);
+  var theme=val("opt.UiTheme");
+  var accent=theme==="Emerald"?"#34d399":theme==="Frost"?"#bae6fd":(val("ui.accent")||"#7dd3fc");
+  document.documentElement.style.setProperty("--ice",accent);
+  savePrefs();
+}
+function set(i,v){
+  if(i.v===v)return;
+  i.v=v;
+  if(i.id&&i.id.indexOf("local.")===0){applySkin();return;}
+  if(i.id==="ui.accent"||i.id==="opt.UiTheme")applySkin();
+  if(i.id==="opt.PerfReadout")applyPerf();
+  post({id:i.id,value:v});
+}
+function applyPerf(){var m=$("#fMs");if(m)m.style.display=val("opt.PerfReadout")===false?"none":"";}
+function keyLabel(v){return (v===0||v==="0"||v==="Off"||v==="None"||v===null||v===undefined)?"Off":String(v);}
+function q(){return query;}
+function bindSearch(){
+  var box=$("#q");if(!box)return;
+  box.value=query;
+  box.oninput=function(){query=box.value.trim().toLowerCase();$("#main").scrollTop=0;render();};
+  box.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){box.value="";query="";render();box.blur();}
+  });
+}
+function hl(text,qv){
+  var safe=esc(text);
+  if(!qv)return safe;
+  try{return safe.replace(new RegExp("("+qv.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>");}catch(e){return safe;}
+}
+function hintOf(i,qv){var h=descOf(i);return h?hl(h,qv):"";}
+
+function rowToggle(i){
+  var r=el("div",{className:"row"}),w=el("div",{className:"txt2"}),l=el("div",{className:"lab"});
+  l.innerHTML=hl(i.label,q());
+  w.append(l);
+  var h=hintOf(i,q());if(h){var x=el("div",{className:"hint"});x.innerHTML=h;w.append(x);}
+  var sw=el("button",{className:"sw"+(i.v?" on":"")});
+  sw.setAttribute("role","switch");sw.setAttribute("aria-checked",String(!!i.v));sw.setAttribute("aria-label",i.label);
+  sw.onclick=function(){set(i,!i.v);sw.classList.toggle("on",!!i.v);sw.setAttribute("aria-checked",String(!!i.v));};
+  r.append(w,sw);return r;
+}
+function rowRange(i){
+  var w=el("div",{className:"slide"}),top=el("div",{className:"top"}),l=el("div",{className:"lab"}),o=el("output",{textContent:i.v});
+  l.innerHTML=hl(i.label,q());
+  top.append(l,o);w.append(top);
+  var h=hintOf(i,q());if(h){var x=el("div",{className:"hint"});x.innerHTML=h;w.append(x);}
+  var inp=el("input",{type:"range",min:i.min,max:i.max,step:1});
+  inp.value=i.v;inp.setAttribute("aria-label",i.label);
+  var fill=function(){inp.style.setProperty("--p",((inp.value-i.min)/(i.max-i.min)*100)+"%");};
+  fill();
+  inp.oninput=function(){fill();o.textContent=inp.value;set(i,+inp.value);};
+  o.onblur=function(){var n=Number(o.textContent);if(isFinite(n)){inp.value=String(Math.max(i.min,Math.min(i.max,Math.round(n))));inp.dispatchEvent(new Event("input"));}o.textContent=inp.value;};
+  w.append(inp);return w;
+}
+function rowSelect(i){
+  var r=el("div",{className:"row"}),w=el("div",{className:"txt2"}),l=el("div",{className:"lab"});
+  l.innerHTML=hl(i.label,q());w.append(l);
+  var h=hintOf(i,q());if(h){var x=el("div",{className:"hint"});x.innerHTML=h;w.append(x);}
+  var s=el("select",{});
+  i.opts.forEach(function(o){s.add(new Option(o));});
+  s.value=i.v;s.onchange=function(){set(i,s.value);applySkin();};
+  s.setAttribute("aria-label",i.label);
+  r.append(w,s);return r;
+}
+var chips=["#7DD3FC","#34D399","#EF4444","#F5C76A","#BAE6FD","#A78BFA"];
+function rowColor(i){
+  var r=el("div",{className:"row"}),w=el("div",{className:"txt2"}),l=el("div",{className:"lab"}),box=el("div",{className:"swatch"});
+  l.innerHTML=hl(i.label,q());w.append(l);
+  var h=hintOf(i,q());if(h){var x=el("div",{className:"hint"});x.innerHTML=h;w.append(x);}
+  var pick=el("input",{type:"color",value:/^#[0-9a-f]{6}$/i.test(i.v)?i.v:"#7dd3fc"});
+  var apply=function(v){if(!/^#[0-9a-f]{6}$/i.test(v))return;pick.value=v;set(i,v);};
+  chips.forEach(function(c){var b=el("button",{className:"chipc",title:c});b.style.background=c;b.onclick=function(){apply(c);};box.append(b);});
+  pick.oninput=function(){apply(pick.value);};
+  box.append(pick);r.append(w,box);return r;
+}
+function rowText(i){
+  var r=el("div",{className:"row"}),w=el("div",{className:"txt2"}),l=el("div",{className:"lab"});
+  l.innerHTML=hl(i.label,q());w.append(l);
+  var h=hintOf(i,q());if(h){var x=el("div",{className:"hint"});x.innerHTML=h;w.append(x);}
+  var inp=el("input",{className:"txt",type:"text",value:i.v===undefined?"":i.v,spellcheck:false});
+  inp.oninput=function(){set(i,inp.value);};
+  r.append(w,inp);return r;
+}
+function rowKey(i){
+  var r=el("div",{className:"row"}),w=el("div",{className:"txt2"}),l=el("div",{className:"lab"});
+  l.innerHTML=hl(i.label,q());w.append(l);
+  var h=hintOf(i,q());if(h){var x=el("div",{className:"hint"});x.innerHTML=h;w.append(x);}
+  var b=el("button",{className:"keybtn",textContent:keyLabel(i.v)});
+  b.onclick=function(){startBind(i,b);};
+  r.append(w,b);return r;
+}
+function rowNote(i){var p=el("p",{className:"note"});p.innerHTML=i.html;return p;}
+function renderRow(i){
+  switch(i.type){
+    case "toggle":return rowToggle(i);
+    case "range":return rowRange(i);
+    case "select":return rowSelect(i);
+    case "color":return rowColor(i);
+    case "key":return rowKey(i);
+    case "text":return rowText(i);
+    case "note":return rowNote(i);
+  }
+  return el("div",{className:"note"});
+}
+function card(title,list,qv){
+  var sec=el("section",{className:"card"}),h=el("h3",{});
+  h.append(el("i"),el("span",{textContent:title}));
+  var count=0;list.forEach(function(i){if(i.id)count++;});
+  h.append(el("span",{className:"n",textContent:count||""}));
+  var act=el("span",{className:"act"});
+  var fold=el("button",{title:"Collapse",textContent:"\u2013"});
+  fold.onclick=function(){sec.classList.toggle("fold");};
+  var reset=el("button",{title:"Reset this section",textContent:"\u21ba"});
+  reset.onclick=function(){list.forEach(function(i){if(i.id&&defaults[i.id]!==undefined)set(i,defaults[i.id]);});render();toast("Section reset");};
+  act.append(fold,reset);h.append(act);sec.append(h);
+  var shown=0,pending=[];
+  function flush(){
+    if(!pending.length)return;
+    var bar=el("div",{className:"btns"});
+    pending.forEach(function(b){
+      var x=el("button",{className:"btn "+(b.cls||""),textContent:b.label});
+      x.onclick=function(){run(b.action);};
+      bar.append(x);
+    });
+    pending=[];sec.append(bar);
+  }
+  list.forEach(function(i){
+    if(qv&&i.type!=="button"&&i.type!=="note"){
+      var hay=(i.label+" "+(descOf(i)||"")).toLowerCase();
+      if(hay.indexOf(qv)<0)return;
+    }
+    shown++;
+    if(i.type==="button"){pending.push(i);return;}
+    flush();
+    var node=renderRow(i);
+    if(i.id&&i.type!=="note"){
+      if(isPinned(i.id))node.classList.add("pinned");
+      node.title=(isPinned(i.id)?"Right-click to unpin":"Right-click to pin");
+      node.addEventListener("contextmenu",function(ev){ev.preventDefault();ev.stopPropagation();togglePin(i.id);});
+    }
+    sec.append(node);
+  });
+  flush();
+  return shown?sec:null;
+}
+
+function buildTabs(){
+  var nav=$("#tabs");if(!nav)return;nav.textContent="";
+  TABS.forEach(function(e){
+    var name=e[0],meta=e[1];
+    var b=el("button",{className:"tab"+(name===tab&&!q()?" on":"")});
+    b.innerHTML='<svg viewBox="0 0 24 24">'+(ICONS[name]||ICONS.Settings)+'</svg>';
+    b.append(el("span",{textContent:name}));
+    var c=0;sectionsOf(meta).forEach(function(s){s[1].forEach(function(i){if(i.id)c++;});});
+    if(c)b.append(el("span",{className:"n",textContent:c}));
+    b.onclick=function(){tab=name;binding=null;$("#main").scrollTop=0;render();};
+    nav.append(b);
+  });
+}
+function metaOf(name){for(var i=0;i<TABS.length;i++)if(TABS[i][0]===name)return TABS[i][1];return TABS[0][1];}
+
+function luaPanel(){
+  var sec=el("section",{className:"card single"}),h=el("h3",{});
+  h.append(el("i"),el("span",{textContent:"Sandboxed Lua"}),el("span",{className:"n",textContent:"moonsharp"}));
+  var ta=el("textarea",{className:"lua",spellcheck:false});ta.value=luaText;ta.oninput=function(){luaText=ta.value;};
+  var bar=el("div",{className:"btns"});
+  var runBtn=el("button",{className:"btn acc",textContent:"Run"});
+  var clear=el("button",{className:"btn gh",textContent:"Clear"});
+  var out=el("pre",{className:"out"});out.textContent=luaOut||"Ready.";out.id="luaOut";
+  runBtn.onclick=function(){luaOut="";out.textContent="Running...";out.classList.remove("err");post({id:"lua.run",value:luaText});};
+  clear.onclick=function(){luaOut="";out.textContent="Ready.";out.classList.remove("err");};
+  ta.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();runBtn.click();}});
+  bar.append(runBtn,clear);sec.append(h,ta,bar,out);
+  var note=el("p",{className:"note"});
+  note.innerHTML="Bridge: <b>players()</b>, <b>npcs()</b>, <b>localPosition()</b>, <b>teleport()</b>, <b>walkspeed()</b>, <b>camera()</b>, <b>chat()</b>, <b>log()</b>.";
+  sec.append(note);return sec;
+}
+function configPanel(){
+  var wrap=el("div",{className:"single"}),sec=el("section",{className:"card"});
+  var h=el("h3",{});
+  h.append(el("i"),el("span",{textContent:"Library"}),el("span",{className:"n",textContent:configs.length}));
+  sec.append(h);
+  var f=el("div",{className:"field"}),name=el("input",{type:"text",placeholder:"name for the new config",spellcheck:false});
+  var save=el("button",{className:"btn acc",textContent:"Save"});
+  save.onclick=function(){if(!name.value.trim()){toast("Name it first");return;}post({id:"config.saveas",value:name.value.trim()});name.value="";};
+  name.addEventListener("keydown",function(e){if(e.key==="Enter")save.click();});
+  f.append(name,save);sec.append(f);
+  configs.forEach(function(cfg){
+    var r=el("div",{className:"cfg"+(cfg===activeConfig?" on":"")});
+    var nm=el("div",{className:"nm",textContent:cfg});
+    var ops=el("div",{className:"ops"});
+    var load=el("button",{className:"btn",textContent:"load"});load.onclick=function(){post({id:"config.load",value:cfg});};
+    var dup=el("button",{className:"btn gh",textContent:"copy"});dup.onclick=function(){post({id:"config.duplicate",value:cfg});};
+    var ren=el("button",{className:"btn gh",textContent:"name"});ren.onclick=function(){var v=prompt("Rename config",cfg);if(v&&v!==cfg)post({id:"config.rename",value:cfg+"|"+v});};
+    var del=el("button",{className:"btn gh",textContent:"del"});del.onclick=function(){if(confirm("Delete "+cfg+"?"))post({id:"config.delete",value:cfg});};
+    ops.append(load,dup,ren,del);r.append(nm,ops);sec.append(r);
+  });
+  var bar=el("div",{className:"btns"});
+  var now=el("button",{className:"btn",textContent:"Save active"});now.onclick=function(){post({id:"config.save",value:activeConfig});};
+  var folder=el("button",{className:"btn gh",textContent:"Open folder"});folder.onclick=function(){post({id:"config.openFolder"});};
+  bar.append(now,folder);sec.append(bar);
+  var n=el("p",{className:"note"});
+  n.innerHTML="One file per config in <b>%LOCALAPPDATA%\\616WARE\\configs</b>. Loading never arms aim, movement or freecam.";
+  sec.append(n);wrap.append(sec);return wrap;
+}
+
+var kernelState={live:false,status:"off",detail:"",image:false,path:"",pid:0,summary:"",note:""};
+function kernelPanel(){
+  var wrap=el("div",{className:"single"}),sec=el("section",{className:"card"});
+  var h=el("h3",{});
+  h.append(el("i"),el("span",{textContent:"Kernel bridge"}),el("span",{className:"n",textContent:kernelState.live?"live":"idle"}));
+  sec.append(h);
+  var state=el("div",{className:"row"});
+  var txt=el("div",{className:"txt2"});
+  txt.append(el("div",{className:"lab",textContent:kernelState.live?"Attached":"Not attached"}));
+  txt.append(el("div",{className:"hint",textContent:kernelState.summary||"Driver not loaded."}));
+  state.append(txt);
+  var dot=el("span",{className:"sw"+(kernelState.live?" on":"")});
+  dot.style.pointerEvents="none";
+  state.append(dot);
+  sec.append(state);
+  var transport=el("div",{className:"row"});
+  var t2=el("div",{className:"txt2"});
+  t2.append(el("div",{className:"lab",textContent:"Active transport"}));
+  t2.append(el("div",{className:"hint",textContent:kernelState.live?"kernel: MmCopyVirtualMemory":(val("opt.NtTransport")===false?"win32: ReadProcessMemory":"ntdll: NtReadVirtualMemory")}));
+  transport.append(t2);
+  sec.append(transport);
+  if(kernelState.detail){
+    var d=el("p",{className:"note"});
+    d.textContent=kernelState.detail;
+    sec.append(d);
+  }
+  if(kernelState.note){
+    var n=el("p",{className:"note"});
+    n.innerHTML="<b>"+esc(kernelState.note)+"</b>";
+    sec.append(n);
+  }
+  var bar=el("div",{className:"btns"});
+  function button(label,action,cls){
+    var b=el("button",{className:"btn "+(cls||""),textContent:label});
+    b.onclick=function(){post({id:action});};
+    bar.append(b);
+  }
+  button("Install driver","kernel.install","acc");
+  button("Attach to game","kernel.attach");
+  button("Detach","kernel.detach","gh");
+  button("Uninstall driver","kernel.uninstall","gh");
+  button("Restart as administrator","kernel.elevate","gh");
+  sec.append(bar);
+  var path=el("p",{className:"note"});
+  path.innerHTML="Image: <b>"+esc(kernelState.path||"616ware.sys")+"</b>"+(kernelState.image?" &middot; present":" &middot; <b>missing</b> — build it with kernel\\build.ps1");
+  sec.append(path);
+  var steps=el("p",{className:"note"});
+  steps.innerHTML="One command does all of it: <b>setup.ps1</b> in the 616WARE folder (right-click → Run with PowerShell, or <b>powershell -ExecutionPolicy Bypass -File \"C:\\path\\to\\616WARE\\setup.ps1\"</b>). It builds, signs, enables test signing, installs and starts the service, and tells you if <b>Secure Boot</b> is blocking testsigning — Windows refuses to enable it while Secure Boot is on, so the BIOS switch is the only way past that.";
+  sec.append(steps);
+  wrap.append(sec);return wrap;
+}
+function render(){
+  buildTabs();
+  var main=$("#main");if(!main)return;main.textContent="";
+  var meta=metaOf(tab),qv=q();
+  if(!qv&&tab==="Lua"){main.append(luaPanel());return;}
+  if(!qv&&tab==="Configs"){main.append(configPanel());return;}
+  if(!qv&&tab==="Kernel"){main.append(kernelPanel());post({id:"kernel.status"});return;}
+  var cols=el("div",{className:"cols"}),colEls=[el("div",{className:"col"}),el("div",{className:"col"}),el("div",{className:"col"})];
+  colEls.forEach(function(c){cols.append(c);});
+  main.append(cols);
+  if(!qv&&pins.length){
+    var pinList=[];
+    pins.forEach(function(id){if(items[id])pinList.push(items[id]);});
+    if(pinList.length){
+      var pinned=card("Pinned",pinList,null);
+      if(pinned){var wrapCol=el("div",{className:"col"});wrapCol.append(pinned);main.append(wrapCol);}
+    }
+  }
+  var heights=[0,0,0],total=0;
+  function place(title,list){
+    var c=card(title,list,qv||null);
+    if(!c)return;
+    var smallest=0;
+    for(var i=1;i<3;i++)if(heights[i]<heights[smallest])smallest=i;
+    colEls[smallest].append(c);
+    heights[smallest]+=c.children.length+1;
+    total++;
+  }
+  if(qv){
+    TABS.forEach(function(e){sectionsOf(e[1]).forEach(function(section){place(e[0]+" / "+section[0],section[1]);});});
+  }else{
+    sectionsOf(meta).forEach(function(section){place(section[0],section[1]);});
+  }
+  if(!total)main.append(el("div",{className:"empty",textContent:"Nothing matches that. Try silent, speed, fog or chams."}));
+}
+
+function startBind(i,b){
+  if(binding&&binding.b)binding.b.classList.remove("wait");
+  binding={i:i,b:b};b.classList.add("wait");b.textContent="...";
+  post({id:"capture",value:true});
+}
+function finishBind(name){
+  if(!binding)return;
+  var i=binding.i,b=binding.b;binding=null;
+  post({id:"capture",value:false});
+  if(b)b.classList.remove("wait");
+  if(name==="Escape"){if(b)b.textContent=keyLabel(i.v);return;}
+  if(i.id==="ui.menuKey"&&(name==="Insert"||name==="F8")){toast("Reserved key");if(b)b.textContent=keyLabel(i.v);return;}
+  set(i,name);if(b)b.textContent=name;
+}
+addEventListener("keydown",function(e){
+  if(!binding)return;
+  e.preventDefault();e.stopImmediatePropagation();finishBind(e.code||"Escape");
+},true);
+addEventListener("mousedown",function(e){
+  if(!binding)return;
+  if(binding.i.id==="ui.menuKey")return;
+  e.preventDefault();
+  finishBind(["MouseLeft","MouseMiddle","MouseRight","Mouse4","Mouse5"][e.button]||"MouseLeft");
+},true);
+addEventListener("contextmenu",function(e){e.preventDefault();});
+addEventListener("keydown",function(e){
+  if(!(e.ctrlKey||e.metaKey))return;
+  if(e.key==="f"||e.key==="F"){var box=$("#q");if(box){e.preventDefault();box.focus();box.select();}return;}
+  var n=parseInt(e.key,10);
+  if(n>=1&&n<=9&&TABS[n-1]){e.preventDefault();tab=TABS[n-1][0];query="";var b=$("#q");if(b)b.value="";$("#main").scrollTop=0;render();}
+});
+
+function copyText(t){
+  if(!t)return;
+  if(navigator.clipboard)return navigator.clipboard.writeText(t).then(function(){toast("Copied");}).catch(function(){fb(t);});
+  fb(t);
+}
+function fb(t){
+  var a=el("textarea");a.value=t;document.body.append(a);a.select();
+  try{document.execCommand("copy");toast("Copied");}catch(e){toast("Copy failed");}
+  a.remove();
+}
+function run(id){
+  if(id==="lua.run"){var ta=document.querySelector(".lua");if(ta)luaText=ta.value;post({id:"lua.run",value:luaText});return;}
+  if(id==="lua.clear"){var out=$("#luaOut");if(out){out.textContent="Ready.";out.classList.remove("err");}return;}
+  if(id==="cfg.new"){var v=prompt("Name for the new config");if(v)post({id:"config.saveas",value:v});return;}
+  if(id==="cfg.folder"){post({id:"config.openFolder"});return;}
+  if(id==="cfg.export"){post({id:"config.export"});return;}
+  if(id==="cfg.import"){var t=prompt("Paste an exported config");if(t)post({id:"config.import",value:t});return;}
+  post({id:id});
+}
+
+document.querySelectorAll("[data-cmd]").forEach(function(b){b.onclick=function(){post({id:"window."+b.dataset.cmd});};});
+var hdr=document.querySelector("header");
+if(hdr)hdr.addEventListener("mousedown",function(e){
+  if(e.button===0&&!e.target.closest("button,input"))post({id:"window.drag"});
+});
+
+/* ───────────── snow ───────────── */
+var snowRaf=0;
+function initSnow(){
+  var c=$("#snow");if(!c)return;
+  var ctx=c.getContext("2d"),flakes=[],w=0,h=0,last=0,acc=0;
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  function make(){
+    return {x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.35,s:6+Math.random()*14,
+            d:5+Math.random()*16,a:.08+Math.random()*.2,p:Math.random()*6.283,wob:.3+Math.random()*.9};
+  }
+  function resize(){
+    var r=c.getBoundingClientRect();
+    w=r.width;h=r.height;
+    if(w<2||h<2)return;
+    c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var want=Math.max(20,Math.min(64,Math.round(w*h/26000)));
+    while(flakes.length>want)flakes.pop();
+    while(flakes.length<want)flakes.push(make());
+  }
+  function frame(t){
+    snowRaf=requestAnimationFrame(frame);
+    if(document.body.classList.contains("no-snow")||document.hidden){last=t;return;}
+    if(!last)last=t;
+    var dt=Math.min(64,t-last)/1000;last=t;
+    // Half rate: the field reads the same at 30 fps and costs half the paint.
+    acc+=dt;if(acc<0.033)return;dt=acc;acc=0;
+    ctx.clearRect(0,0,w,h);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      f.y+=f.s*dt;f.p+=dt*f.wob;f.x+=Math.sin(f.p)*f.d*dt;
+      if(f.y>h+5){f.y=-5;f.x=Math.random()*w;}
+      if(f.x<-8)f.x=w+8;else if(f.x>w+8)f.x=-8;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.2832);
+      ctx.fillStyle="rgba(232,243,239,"+f.a+")";ctx.fill();
+    }
+  }
+  resize();
+  addEventListener("resize",resize);
+  snowRaf=requestAnimationFrame(frame);
+}
+
+if(host){
+  host.addEventListener("message",function(ev){
+    var d=ev.data||{};
+    if(d.type==="settings"){
+      var values=d.values||{};
+      for(var id in values){
+        var i=items[id];if(!i)continue;
+        if(i.type==="range")i.v=Math.max(i.min,Math.min(i.max,Number(values[id])));
+        else if(i.type==="toggle")i.v=!!values[id];
+        else i.v=values[id];
+      }
+      if(values.configs&&values.configs.length)configs=values.configs;
+      if(values["config.active"])activeConfig=values["config.active"];
+      var fc=$("#fConfig");if(fc)fc.textContent=activeConfig;
+      applySkin();applyPerf();render();
+    }
+    if(d.type==="configs"){
+      configs=d.names||configs;activeConfig=d.active||activeConfig;
+      var f2=$("#fConfig");if(f2)f2.textContent=activeConfig;
+      if(tab==="Configs"&&!q())render();
+    }
+    if(d.type==="status"){
+      setMode(!!d.klive);
+      // The chip reports the table the engine is actually reading from, not a setting.
+      var ot=$("#offTag");
+      if(ot){
+        var on=d.ocount||0;
+        ot.textContent=on>0?(on+" off"):"compiled";
+        ot.title=(d.over||"compiled")+"\n"+(d.ostatus||"");
+        ot.className="off"+(on>0?" live":"");
+        if(on>0&&d.ofresh&&!offNoticed){offNoticed=true;toast("Offsets refreshed \u00b7 "+d.over);}
+      }
+      var conn=$("#conn"),st=$("#statusBtn"),fs=$("#fState");
+      if(d.ready){conn.textContent=d.klive?"kernel":"connected";st.classList.add("live");if(fs)fs.textContent=d.klive?"kernel":"attached";}
+      else{conn.textContent="Searching";st.classList.remove("live");if(fs)fs.textContent=d.klive?"kernel":"usermode";}
+      var parts=(d.text||"").split(" / ");
+      if(parts.length>=3){
+        var fr=$("#fRate"),fp=$("#fPaint"),fm=$("#fMs");
+        if(fr)fr.textContent=(parts[1]||"--").replace(" Hz","");
+        if(fp)fp.textContent=(parts[2]||"--").replace(" fps","");
+        if(fm&&parts[3])fm.textContent=(parts[3]||"--").replace(" ms","");
+      }
+    }
+    if(d.type==="kernel"){
+      setMode(!!d.live);
+      kernelState.live=!!d.live;kernelState.status=d.status||"off";kernelState.detail=d.detail||"";
+      kernelState.image=!!d.image;kernelState.path=d.path||"";kernelState.pid=d.pid||0;
+      kernelState.summary=d.summary||"";kernelState.note=d.note||"";
+      if(kernelState.note)toast(kernelState.note);
+      if(tab==="Kernel"&&!q())render();
+    }
+    if(d.type==="toast")toast(d.text);
+    if(d.type==="config")copyText(d.text);
+    if(d.type==="lua"){
+      luaOut=(d.ok?"":"ERROR: "+(d.error||"")+"\n")+(d.output||"(no output)");
+      var out=$("#luaOut");
+      if(out){out.textContent=luaOut;out.classList.toggle("err",!d.ok);}
+      toast(d.ok?"Script finished":"Script error");
+    }
+    if(d.type==="fonts"){
+      var font=items["opt.TextFont"];
+      if(font&&d.values&&d.values.length){font.opts=d.values;if(d.values.indexOf(font.v)<0)font.v=d.values[0];}
+    }
+  });
+}
+
+try{applySkin();applyPerf();bindSearch();buildTabs();render();initSnow();}catch(err){post({id:"ui.error",value:"init: "+(err&&err.message)});}
+post({id:"ready"});
+</script>
+</body></html>
